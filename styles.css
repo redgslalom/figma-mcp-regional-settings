@@ -1,0 +1,1109 @@
+/* Variables de diseño basadas en el componente de Figma */
+:root {
+    --text-strong: #243342;
+    --text-body: #364e65;
+    --text-label: #687a8b;
+    --white: #ffffff;
+    --bg-main: #f3f4f5;
+    --container-bg: #ffffff;
+    --border-weak: #e6e9ec;
+    --dark-3: #cdd3d8;
+    --bg-dark-blue: #120b3c;
+    --green-accent: #2fc584;
+    --button-border: #cdd3d8;
+    --button-text: #364e65;
+    --placeholder-text: #b4bdc5;
+    
+    --font-family: 'Inter', sans-serif;
+    --shadow-light: 0px 1px 3px 0px rgba(12, 12, 12, 0.1), 0px 1px 2px -1px rgba(12, 12, 12, 0.1);
+    --shadow-button: 0px 1px 2px 0px rgba(12, 12, 12, 0.05);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-main);
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    box-sizing: border-box;
+    padding-top: 120px; /* Espacio para la barra fija */
+}
+
+/* Barra fija con controles globales */
+.fixed-controls {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background-color: var(--container-bg);
+    box-shadow: var(--shadow-light);
+    border-bottom: 1px solid var(--border-weak);
+    z-index: 1000;
+    padding: 15px 20px;
+}
+
+.fixed-controls-content {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.title-section h1 {
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--text-strong);
+    margin: 0;
+    line-height: normal;
+}
+
+.controls-section {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.control-group {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.label-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.fixed-controls .label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-label);
+    line-height: 20px;
+    white-space: nowrap;
+}
+
+.fixed-controls .badge {
+    background-color: var(--bg-main);
+    border: 1px solid var(--dark-3);
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-body);
+    line-height: 12px;
+    box-shadow: var(--shadow-button);
+    height: 20px;
+    display: flex;
+    align-items: center;
+    letter-spacing: -1px;
+}
+
+.fixed-controls .buttons-container {
+    display: flex;
+    gap: 7px;
+}
+
+.fixed-controls .btn-cta {
+    background-color: var(--container-bg);
+    border: 1px solid var(--button-border);
+    border-radius: 6px;
+    padding: 4px 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    box-shadow: var(--shadow-button);
+    transition: all 0.2s ease;
+    font-size: 13px;
+}
+
+.fixed-controls .btn-cta:hover {
+    background-color: var(--bg-main);
+    transform: translateY(-1px);
+}
+
+.fixed-controls .btn-cta .icon {
+    font-size: 12px;
+    width: 14px;
+    height: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.fixed-controls .btn-cta span:last-child {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--button-text);
+    line-height: 20px;
+}
+
+/* Panel principal */
+.settings-panel {
+    background-color: var(--bg-main);
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    position: relative;
+    min-height: fit-content;
+}
+
+.layout {
+    background-color: var(--container-bg);
+    border-radius: 8px;
+    box-shadow: var(--shadow-light);
+    padding: 30px;
+    width: 960px;
+    max-width: calc(100vw - 40px);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin: 20px auto;
+    position: relative;
+}
+
+/* Sección de información */
+.info-section {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 20px;
+}
+
+.info-item {
+    flex: 1;
+}
+
+.info-item h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-strong);
+    margin: 0 0 8px 0;
+    line-height: normal;
+}
+
+.info-item p {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--text-body);
+    line-height: 20px;
+    margin: 0;
+}
+
+/* Título */
+.title h1 {
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--text-strong);
+    margin: 0;
+    line-height: normal;
+}
+
+/* Contenido principal */
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+}
+
+/* Contenedor de regiones */
+.regions-container {
+    display: flex;
+    gap: 22px;
+    width: 100%;
+}
+
+.regions-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.regions-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.regions-label-container {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-label);
+    line-height: 20px;
+}
+
+.count-container {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.badge {
+    background-color: var(--bg-main);
+    border: 1px solid var(--dark-3);
+    border-radius: 4px;
+    padding: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-body);
+    line-height: 12px;
+    box-shadow: var(--shadow-button);
+    height: 20px;
+    display: flex;
+    align-items: center;
+    letter-spacing: -1px;
+}
+
+.buttons-container {
+    display: flex;
+    gap: 7px;
+}
+
+.btn-cta {
+    background-color: var(--container-bg);
+    border: 1px solid var(--button-border);
+    border-radius: 6px;
+    padding: 2px 8px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    box-shadow: var(--shadow-button);
+    transition: all 0.2s ease;
+}
+
+.btn-cta:hover {
+    background-color: var(--bg-main);
+    transform: translateY(-1px);
+}
+
+.btn-cta .icon {
+    font-size: 14px;
+    width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-cta span:last-child {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--button-text);
+    line-height: 22px;
+}
+
+.description {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--text-body);
+    line-height: 20px;
+}
+
+/* Contenedor de búsqueda */
+.search-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+.input-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.search-input {
+    background-color: var(--container-bg);
+    border: 1px solid var(--placeholder-text);
+    border-radius: 8px;
+    padding: 8px 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 32px;
+}
+
+.search-icon {
+    font-size: 16px;
+    color: var(--placeholder-text);
+    width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.search-input input {
+    border: none;
+    outline: none;
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--text-body);
+    background: transparent;
+    flex: 1;
+    line-height: 23px;
+    padding-right: 8px;
+}
+
+.search-input input::placeholder {
+    color: var(--placeholder-text);
+}
+
+.search-clear {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    border-radius: 3px;
+    font-size: 12px;
+    transition: all 0.2s ease;
+}
+
+.search-clear:hover {
+    background: var(--hover-bg);
+    color: var(--text-primary);
+}
+
+.search-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border: 1px solid #e1e5e9;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    max-height: 300px;
+    overflow-y: auto;
+    z-index: 1000;
+    margin-top: 4px;
+    min-height: 50px;
+}
+
+.search-suggestion {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    cursor: pointer;
+    border-bottom: 1px solid #f0f0f0;
+    transition: background-color 0.2s ease;
+}
+
+.search-suggestion:last-child {
+    border-bottom: none;
+}
+
+.search-suggestion:hover,
+.search-suggestion.highlighted {
+    background: #f8f9fa;
+}
+
+.suggestion-checkbox {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: all 0.2s ease;
+}
+
+.suggestion-checkbox:hover {
+    background: #f0f0f0;
+}
+
+.suggestion-checkbox i {
+    font-size: 14px;
+    color: #28a745;
+}
+
+.suggestion-checkbox i.fa-regular {
+    color: #999;
+}
+
+.suggestion-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+}
+
+.suggestion-icon i {
+    font-size: 12px;
+    color: #ccc;
+}
+
+.suggestion-name {
+    flex: 1;
+    font-size: 14px;
+    color: #333;
+    font-weight: 500;
+}
+
+.suggestion-match {
+    font-weight: 700;
+    color: #0066cc;
+}
+
+.suggestion-base {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #6c757d;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.suggestion-base:hover {
+    background: #e9ecef;
+    border-color: #dee2e6;
+}
+
+.suggestion-base.active {
+    background: #007bff;
+    border-color: #007bff;
+    color: white;
+}
+
+.suggestion-base i {
+    font-size: 10px;
+}
+
+.suggestion-base.active i {
+    color: white;
+}
+
+.input-container {
+    position: relative;
+}
+
+/* Lista de regiones */
+.regions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    padding-bottom: 20px;
+    padding-top: 0;
+    min-height: fit-content;
+}
+
+/* Encabezado de región */
+.region-header {
+    background-color: var(--container-bg);
+    border: 1px solid var(--border-weak);
+    border-radius: 6px;
+    padding: 13px 10px;
+    margin-bottom: -1px;
+    position: relative;
+    z-index: 5;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.region-header:hover {
+    background-color: var(--bg-main);
+}
+
+.region-header.expanded {
+    z-index: 5;
+}
+
+.region-header:nth-child(3) {
+    z-index: 4;
+}
+
+.region-header:nth-child(5) {
+    z-index: 3;
+}
+
+.region-header:nth-child(7) {
+    z-index: 2;
+}
+
+.region-header:nth-child(9) {
+    z-index: 1;
+}
+
+.region-info {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    gap: 5px;
+}
+
+.region-label-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+}
+
+.expand-btn {
+    background: none;
+    border: none;
+    color: var(--text-strong);
+    cursor: pointer;
+    width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.expand-btn i {
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.expand-btn:hover {
+    color: var(--green-accent);
+    transform: scale(1.1);
+}
+
+.region-status-container {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.region-checkbox {
+    width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.region-checkbox i {
+    font-size: 16px;
+    transition: all 0.2s ease;
+}
+
+.region-checkbox:not(.checked) i {
+    color: var(--text-label);
+}
+
+.region-checkbox.checked i {
+    color: var(--green-accent);
+}
+
+.region-checkbox i.fa-square-minus {
+    color: var(--green-accent);
+}
+
+.region-checkbox:hover i {
+    transform: scale(1.1);
+}
+
+.region-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-strong);
+    line-height: normal;
+}
+
+.region-status {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.enabled-regions-label,
+.base-regions-label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.enabled-regions-label {
+    width: 145px;
+    justify-content: space-between;
+}
+
+.base-regions-label {
+    width: 130px;
+}
+
+/* Detalles de región */
+.region-details {
+    display: none;
+    padding: 0 10px 13px 10px;
+    background-color: var(--container-bg);
+    border: 1px solid var(--border-weak);
+    border-top: none;
+    border-radius: 0 0 6px 6px;
+    margin-bottom: -1px;
+    z-index: 5;
+    overflow: visible;
+}
+
+.region-details.show {
+    display: block;
+    animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        max-height: 0;
+    }
+    to {
+        opacity: 1;
+        max-height: 1000px;
+    }
+}
+
+.region-columns {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 100%;
+}
+
+.region-column {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 100%;
+}
+
+/* Items de región */
+.region-item {
+    background-color: var(--container-bg);
+    border: 1px solid var(--border-weak);
+    border-radius: 6px;
+    padding: 12px 10px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.region-item:hover {
+    background-color: var(--bg-main);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Estilo especial para el badge BASE para que se vea claramente clickeable */
+.base-tag {
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.base-tag:hover {
+    transform: scale(1.05);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+/* Estilo para carta seleccionada (Component 30 de Figma) */
+.region-item.selected {
+    box-shadow: inset 2px 0 0 var(--green-accent);
+}
+
+.region-item.selected .region-checkbox i {
+    color: var(--green-accent);
+}
+
+/* Estilo para carta no seleccionada (Component 31 de Figma) */
+.region-item:not(.selected) .region-checkbox i {
+    color: var(--text-label);
+}
+
+.region-item-info {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.flag {
+    font-size: 14px;
+    width: 16px;
+    height: 11.429px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.city-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-label);
+    line-height: 20px;
+}
+
+.base-tag {
+    background-color: var(--dark-3);
+    color: var(--text-body);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px;
+    border-radius: 4px;
+    line-height: 15px;
+    box-shadow: var(--shadow-button);
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    height: 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.base-tag:hover {
+    transform: translateY(-1px);
+    box-shadow: 0px 2px 4px 0px rgba(12, 12, 12, 0.1);
+}
+
+.base-tag.active {
+    background-color: #2196f3;
+    color: white;
+}
+
+.base-tag i {
+    font-size: 12px;
+    margin-right: 4px;
+}
+
+/* Estilos ya integrados arriba - sección removida */
+
+/* View Controls */
+.view-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 0;
+    padding: 0 4px;
+}
+
+.view-buttons {
+    display: flex;
+    gap: 8px;
+    margin-left: auto; /* Empuja los botones a la derecha */
+}
+
+.search-results-counter {
+    display: flex;
+    align-items: center;
+    font-size: 13px;
+    color: #666;
+    font-weight: 500;
+}
+
+.search-results-counter .results-text {
+    padding: 4px 8px;
+    background: #f8f9fa;
+    border-radius: 4px;
+    border: 1px solid #e9ecef;
+}
+
+.btn-view {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    background: var(--container-bg);
+    border: 1px solid var(--border-weak);
+    border-radius: 6px;
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-view:hover {
+    background: var(--hover-bg);
+    border-color: var(--border-strong);
+}
+
+.btn-view .icon {
+    display: flex;
+    align-items: center;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+/* Estilos para botones deshabilitados */
+.btn-cta:disabled,
+.btn-view:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: #f8f9fa;
+    color: #999;
+    border-color: #e9ecef;
+}
+
+.btn-cta:disabled .icon,
+.btn-view:disabled .icon {
+    color: #999;
+}
+
+.btn-cta:hover:not(:disabled) {
+    background-color: var(--bg-main);
+    transform: translateY(-1px);
+}
+
+.btn-view:hover:not(:disabled) {
+    background: var(--hover-bg);
+    border-color: var(--border-strong);
+}
+
+/* Default label for Europe when no enabled regions */
+.default-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    background: #e8f4fd;
+    border: 1px solid #b3d9ff;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #0066cc;
+    margin-left: 8px;
+    white-space: nowrap;
+}
+
+.default-label i {
+    font-size: 10px;
+    color: #0066cc;
+}
+
+/* Toast Notifications */
+.toast-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none;
+}
+
+.toast {
+    background: var(--container-bg);
+    border: 1px solid var(--border-weak);
+    border-radius: 8px;
+    padding: 16px 20px;
+    min-width: 320px;
+    max-width: 400px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    opacity: 0;
+    transform: translateX(100%);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: auto;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.toast.hide {
+    opacity: 0;
+    transform: translateX(100%);
+}
+
+.toast-icon {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+}
+
+.toast-icon.warning {
+    background: #fef3cd;
+    color: #f59e0b;
+}
+
+.toast-icon.error {
+    background: #fee2e2;
+    color: #ef4444;
+}
+
+.toast-icon.success {
+    background: #d1fae5;
+    color: #10b981;
+}
+
+.toast-icon.info {
+    background: #dbeafe;
+    color: #3b82f6;
+}
+
+.toast-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.toast-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-strong);
+    line-height: 1.3;
+    margin: 0;
+}
+
+.toast-message {
+    font-size: 13px;
+    color: var(--text-label);
+    line-height: 1.4;
+    margin: 0;
+}
+
+.toast-close {
+    background: none;
+    border: none;
+    color: var(--text-label);
+    cursor: pointer;
+    padding: 0;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.toast-close:hover {
+    background: var(--bg-main);
+    color: var(--text-strong);
+}
+
+.toast-close i {
+    font-size: 12px;
+}
+
+/* Responsive design */
+@media (max-width: 1024px) {
+    body {
+        padding-top: 140px;
+    }
+    
+    .fixed-controls {
+        padding: 10px 15px;
+    }
+    
+    .fixed-controls-content {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+    }
+    
+    .controls-section {
+        gap: 20px;
+        flex-wrap: wrap;
+        width: 100%;
+    }
+    
+    .layout {
+        width: 100%;
+        max-width: none;
+        margin: 10px;
+        border-radius: 8px;
+        padding: 20px;
+    }
+    
+    .info-section {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .region-status {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 640px) {
+    body {
+        padding-top: 160px;
+    }
+    
+    .fixed-controls {
+        padding: 8px 10px;
+    }
+    
+    .controls-section {
+        flex-direction: column;
+        gap: 15px;
+        width: 100%;
+    }
+    
+    .control-group {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+        width: 100%;
+    }
+    
+    .layout {
+        padding: 15px;
+        margin: 5px;
+    }
+    
+    .region-status {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    
+    .enabled-regions-label,
+    .base-regions-label {
+        min-width: 120px;
+    }
+}

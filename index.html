@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magic Containers - Region Settings</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+</head>
+<body>
+    <!-- Barra fija con controles globales -->
+    <div class="fixed-controls">
+        <div class="fixed-controls-content">
+            <div class="title-section">
+                <h1>Settings</h1>
+            </div>
+            <div class="controls-section">
+                <div class="control-group">
+                    <div class="label-container">
+                        <span class="label">Enabled Regions:</span>
+                        <span class="badge" id="enabled-count">1/10</span>
+                    </div>
+                    <div class="buttons-container">
+                        <button class="btn-cta" id="enable-all-enabled">
+                            <span class="icon"><i class="fa-solid fa-check"></i></span>
+                            <span>All</span>
+                        </button>
+                        <button class="btn-cta" id="clear-all-enabled">
+                            <span class="icon"><i class="fa-solid fa-xmark"></i></span>
+                            <span>Clear</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="control-group">
+                    <div class="label-container">
+                        <span class="label">Base Regions:</span>
+                        <span class="badge" id="base-count">1/10</span>
+                    </div>
+                    <div class="buttons-container">
+                        <button class="btn-cta" id="enable-all-base">
+                            <span class="icon"><i class="fa-solid fa-check"></i></span>
+                            <span>All</span>
+                        </button>
+                        <button class="btn-cta" id="clear-all-base">
+                            <span class="icon"><i class="fa-solid fa-home"></i></span>
+                            <span>Default</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="settings-panel">
+        <div class="layout">
+            <!-- Contenido principal -->
+            <div class="content">
+                <!-- Información descriptiva -->
+                <div class="info-section">
+                    <div class="info-item">
+                        <h3>Enabled Regions</h3>
+                        <p>Regions that will be dynamically provisioned based on user latency. Magic Containers might automatically add or remove these regions to ensure optimal performance.</p>
+                    </div>
+                    <div class="info-item">
+                        <h3>Base Regions</h3>
+                        <p>Regions that will be statically provisioned and always running. Each application requires at least one base region for guaranteed availability.</p>
+                    </div>
+                </div>
+
+                <!-- Contenedor de búsqueda -->
+                <div class="search-container">
+                    <div class="input-container">
+                        <div class="search-input">
+                            <span class="search-icon"><i class="fa-solid fa-magnifying-glass"></i></span>
+                            <input type="text" placeholder="Search countries or continents..." id="search-input" autocomplete="off">
+                            <button class="search-clear" id="search-clear" style="display: none;">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+                        <div class="search-dropdown" id="search-dropdown" style="display: none;">
+                            <!-- Las sugerencias se generarán dinámicamente -->
+                        </div>
+                    </div>
+
+                    <!-- Controles de visibilidad -->
+                    <div class="view-controls">
+                        <div class="search-results-counter" id="search-results-counter" style="display: none;">
+                            <span class="results-text"></span>
+                        </div>
+                        <div class="view-buttons">
+                            <button class="btn-view" id="expand-all">
+                                <span class="icon"><i class="fa-solid fa-chevron-down"></i></span>
+                                <span>Expand</span>
+                            </button>
+                            <button class="btn-view" id="collapse-all">
+                                <span class="icon"><i class="fa-solid fa-chevron-up"></i></span>
+                                <span>Collapse</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Lista de regiones (generada dinámicamente por JavaScript) -->
+                    <div class="regions-list">
+                        <!-- El contenido se genera dinámicamente -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
